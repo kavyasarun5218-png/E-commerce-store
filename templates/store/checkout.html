@@ -1,0 +1,65 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Checkout</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Shipping Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="shipping_address" class="form-label">Shipping Address</label>
+                        <textarea name="shipping_address" id="shipping_address" class="form-control" rows="4" required
+                                  placeholder="Enter your full shipping address including street, city, state, and zip code"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-lg">Place Order</button>
+                    <a href="{% url 'cart' %}" class="btn btn-outline-secondary btn-lg ms-2">Back to Cart</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Order Summary</h5>
+            </div>
+            <div class="card-body">
+                {% for item in cart_items %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                    <span>${{ item.get_total }}</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <strong>Total:</strong>
+                    <strong>${{ total }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Payment Information</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-0">
+                    <i class="fas fa-info-circle"></i>
+                    This is a demo platform. No real payment processing is implemented.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
